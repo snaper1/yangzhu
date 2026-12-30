@@ -68,7 +68,13 @@ const modes = {
 function App() {
   const [base, setBase] = useState(0);
   const [role, setRole] = useState<string>(localStorage.role || ""),
-    [theme, T] = useState<string>(localStorage.theme || "甜美"),
+    [theme, T] = useState<string>(() =>
+      localStorage.theme === "夜曲"
+        ? "茶楼"
+        : localStorage.theme === "极光"
+          ? "饭票"
+          : localStorage.theme || "甜美",
+    ),
     [s, S] = useState(read),
     [page, P] = useState(0),
     [modal, M] = useState(""),
@@ -252,19 +258,21 @@ function App() {
       fav = s.fav.includes(d.id);
     return (
       <article key={d.id} className={"dish" + (cart[d.id] ? " picked" : "")}>
-        {theme === "夜曲" && (
-          <span className={"album art" + (index % 6)} aria-hidden>
-            {d.cat.slice(0, 1)}
-          </span>
+        {theme === "茶楼" && (
+          <span className="teaMark">{d.cat.slice(0, 2)}</span>
         )}
         {theme === "食报" && (
           <span className="columnNo">{String(index + 1).padStart(2, "0")}</span>
         )}
-        {theme === "极光" && (
-          <span
-            className={"signal " + (miss.length ? "absent" : "")}
-            aria-hidden
-          />
+        {theme === "饭票" && !chef && (
+          <button
+            className="tick"
+            aria-label={"勾选" + d.name}
+            aria-pressed={!!cart[d.id]}
+            onClick={() => change(d.id, cart[d.id] ? -cart[d.id] : 1)}
+          >
+            {!!cart[d.id] && <Check />}
+          </button>
         )}
         {theme === "极简" && (
           <span className="number">{String(index + 1).padStart(2, "0")}</span>
@@ -321,7 +329,7 @@ function App() {
     express = theme === "外卖",
     zen = theme === "日式";
   const style = findStyle(theme);
-  const topNav = mono || express || theme === "食报";
+  const topNav = mono || express || theme === "食报" || theme === "Apple";
   const artwork = style ? (
     <Art theme={theme} />
   ) : express ? (

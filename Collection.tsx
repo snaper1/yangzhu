@@ -1,8 +1,10 @@
+import { Tea, Noodles, Porcelain } from "./KitchenArt.tsx";
 import {
-  Disc3,
+  CupSoda,
   Shapes,
   Newspaper,
-  Orbit,
+  Ticket,
+  UtensilsCrossed,
   Shuffle,
   Heart,
   Check,
@@ -13,7 +15,12 @@ import type { ReactNode } from "react";
 import { today } from "./core.ts";
 
 export const collection = [
-  { name: "夜曲", icon: Disc3, desc: "黑胶唱片 · 点播清单", title: "今日点播" },
+  {
+    name: "茶楼",
+    icon: CupSoda,
+    desc: "翡翠竹笼 · 茶楼点心",
+    title: "今日茶楼",
+  },
   {
     name: "拼贴",
     icon: Shapes,
@@ -26,7 +33,18 @@ export const collection = [
     desc: "报刊排版 · 分栏选菜",
     title: "今日食报",
   },
-  { name: "极光", icon: Orbit, desc: "流光渐变 · 快捷筛选", title: "今日概览" },
+  {
+    name: "饭票",
+    icon: Ticket,
+    desc: "复古饭票 · 勾选菜单",
+    title: "今天吃点啥？",
+  },
+  {
+    name: "Apple",
+    icon: UtensilsCrossed,
+    desc: "瓷白餐具 · 分段选菜",
+    title: "今日菜单",
+  },
 ];
 export const findStyle = (theme: string) =>
   collection.find((x) => x.name === theme);
@@ -122,22 +140,12 @@ export function Art({ theme }: { theme: string }) {
       return <Collage />;
     case "食报":
       return <Dumplings />;
-    case "夜曲":
-      return (
-        <div className="record" aria-hidden>
-          <div>
-            <Disc3 />
-          </div>
-        </div>
-      );
+    case "茶楼":
+      return <Tea />;
+    case "饭票":
+      return <Noodles />;
     default:
-      return (
-        <div className="rings" aria-hidden>
-          {Array.from({ length: 12 }, (_, i) => (
-            <span key={i} style={{ transform: "rotate(" + i * 9 + "deg)" }} />
-          ))}
-        </div>
-      );
+      return <Porcelain />;
   }
 }
 export function Entry({
@@ -161,16 +169,22 @@ export function Entry({
           <p>今日头条　｜　两个人，一桌好菜</p>
           <Art theme={theme} />
         </>
-      ) : theme === "夜曲" ? (
-        <>
-          <Art theme={theme} />
-          <small>私人菜单　·　双人精选</small>
+      ) : theme === "茶楼" ? (
+        <div className="teaHouse">
+          <div className="teaSign">一盅两件</div>
           <h1>养猪计划</h1>
-          <div className="wave" aria-hidden>
-            {Array.from({ length: 62 }, (_, i) => (
-              <i key={i} style={{ height: 6 + Math.sin(i * 31) ** 2 * 23 }} />
-            ))}
+          <Art theme={theme} />
+          <p>茶已沏好，等你入座。</p>
+        </div>
+      ) : theme === "饭票" ? (
+        <>
+          <div className="stub">
+            <span>双人饭票</span>
+            <span>{date}</span>
           </div>
+          <Art theme={theme} />
+          <h1>养猪计划</h1>
+          <p>两人一桌，趁热开吃！</p>
         </>
       ) : theme === "拼贴" ? (
         <>
@@ -182,9 +196,9 @@ export function Entry({
         </>
       ) : (
         <>
-          <Art theme={theme} />
           <h1>养猪计划</h1>
-          <p>一起决定每一餐。</p>
+          <p>两个人的餐桌。</p>
+          <Art theme={theme} />
         </>
       )}
       {actions}
@@ -211,7 +225,7 @@ export function FilterBar({
   random: () => void;
 }) {
   const categories = options.filter(
-    (v) => v !== "食材齐全" && (theme === "极光" || v !== "收藏"),
+    (v) => v !== "食材齐全" && (theme === "饭票" || v !== "收藏"),
   );
   const dropdown = (
     <label className="pickCategory">
@@ -238,9 +252,20 @@ export function FilterBar({
       {child}
     </button>
   );
-  if (theme === "极光")
+  if (theme === "Apple")
     return (
-      <div className="metrics">
+      <div className="appleTools">
+        <div>
+          {quick("全部", "全部")}
+          {quick("食材齐全", "可做")}
+          {!chef && quick("收藏", "收藏")}
+        </div>
+        {dropdown}
+      </div>
+    );
+  if (theme === "饭票")
+    return (
+      <div className="stubTools">
         {quick(
           "全部",
           <>
@@ -256,9 +281,9 @@ export function FilterBar({
         {dropdown}
       </div>
     );
-  if (theme === "夜曲")
+  if (theme === "茶楼")
     return (
-      <div className="playlist">
+      <div className="teaTools">
         {dropdown}
         {quick(
           "食材齐全",

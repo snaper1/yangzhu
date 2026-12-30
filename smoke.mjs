@@ -6,10 +6,11 @@ const browser = await chromium.launch({
 });
 try {
   for (const start of [
-    "夜曲",
+    "茶楼",
+    "Apple",
     "拼贴",
     "食报",
-    "极光",
+    "饭票",
     "甜美",
     "极简",
     "外卖",
@@ -19,7 +20,8 @@ try {
     p.setDefaultTimeout(3500);
     p.on("pageerror", console.error);
     await p.addInitScript((theme) => {
-      localStorage.theme ||= theme;
+      localStorage.theme ||=
+        theme === "茶楼" ? "夜曲" : theme === "饭票" ? "极光" : theme;
     }, start);
     await p.goto("http://localhost:4173/");
     const click = async (name) =>
@@ -29,21 +31,31 @@ try {
     await p.screenshot({ path: "/tmp/start.png" });
     await click("我来点菜");
     await p.screenshot({ path: "/tmp/menu.png" });
-    if (start === "夜曲") {
+    if (start === "茶楼") {
       await click("随机抽一道现有食材能做的菜");
       await p.locator(".sheet .dish").waitFor();
       assert.equal(await p.locator(".sheet .dish").count(), 1);
       await click("关闭");
     }
-    if (start === "极光") {
-      await p.locator(".metrics button").nth(1).click();
+    if (start === "饭票") {
+      await p.locator(".stubTools button").nth(1).click();
       assert.equal(
         await p.locator(".grid .dish").count(),
-        Number(await p.locator(".metrics strong").nth(1).textContent()),
+        Number(await p.locator(".stubTools strong").nth(1).textContent()),
       );
       await p.getByLabel("菜品分类").selectOption("收藏");
       await see("没有找到符合条件的菜品");
-      await p.locator(".metrics button").first().click();
+      await p.locator(".stubTools button").first().click();
+    }
+    if (start === "饭票") {
+      await click("勾选辣椒炒肉");
+      await click("勾选辣椒炒肉");
+      assert.equal(await p.locator(".cart").count(), 0);
+    }
+    if (start === "Apple") {
+      await click("可做");
+      assert.equal(await p.locator(".grid .warn").count(), 0);
+      await click("全部");
     }
     await click("添加辣椒炒肉");
     for (const theme of ["日式", "甜美", start]) {

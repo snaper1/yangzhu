@@ -32,11 +32,12 @@
 
 ## 界面主题
 
-在入口页右上角或「我的 → 切换主题」选择风格。八套界面共用同一份菜谱、订单和购物车，偏好按浏览器保存。甜美、极简、外卖、日式保留原有设计。其余四套参考 [VoltAgent / Awesome Design MD](https://github.com/VoltAgent/awesome-design-md) 的设计分析，针对中文点菜操作重新绘制图形和编排页面。
+在入口页右上角或「我的 → 切换主题」选择风格。九套界面共用同一份菜谱、订单和购物车，偏好按浏览器保存。甜美、极简、外卖、日式保留原有设计。其余五套参考 [VoltAgent / Awesome Design MD](https://github.com/VoltAgent/awesome-design-md) 的设计分析，针对中文点菜操作重新绘制图形和编排页面。
 
 | 主题 | 设计参考 | 主要操作 |
 | --- | --- | --- |
-| 夜曲 | [Spotify](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/spotify/DESIGN.md) | 黑胶唱片与深色列表，点交叉箭头抽一道食材齐全的菜 |
+| 茶楼 | [Starbucks](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/starbucks/DESIGN.md) | 竹笼茶盏、茶楼菜单，一键抽一道食材齐全的菜 |
 | 拼贴 | [Figma](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/figma/DESIGN.md) | 几何剪纸和大小交错的彩色菜品卡片 |
 | 食报 | [WIRED](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/wired/DESIGN.md) | 报纸式题头、编号菜目、顶部固定导航 |
-| 极光 | [Stripe](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/stripe/DESIGN.md) | 渐变和数据卡片，点击数量筛选可做菜品 |
+| 饭票 | [Todoist](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/todoist/DESIGN.md) | 复古点菜单，勾选加菜，再点取消该菜全部份数 |
+| Apple | [Apple](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/apple/DESIGN.md) | 瓷白餐具、顶部导航、分段筛选与蓝色按钮 |
