@@ -1,4 +1,4 @@
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect, useLayoutEffect, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowRight,
@@ -46,8 +46,16 @@ import {
 import { seed, type Dish } from "./dishes.ts";
 import { read, sync, remote } from "./sync.ts";
 import "./style.css";
-const themes = ["甜美", "极简", "外卖", "日式"],
-  cats = unique(seed.map((d) => d.cat));
+import {
+  Welcome,
+  themes,
+  descriptions,
+  mark,
+  landscape,
+  courier,
+} from "./Themes.tsx";
+import "./themes.css";
+const cats = unique(seed.map((d) => d.cat));
 const uid = () => crypto.randomUUID();
 const modes = {
   随机一道: "任",
@@ -129,9 +137,15 @@ function App() {
       window.removeEventListener("focus", refresh);
     };
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
     localStorage.theme = theme;
     document.documentElement.dataset.theme = theme;
+    const tint = getComputedStyle(document.documentElement).getPropertyValue(
+      theme === "外卖" ? "--btn" : "--bg",
+    );
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", tint.trim());
   }, [theme]);
   useEffect(() => {
     if (!editing) localStorage.cart = JSON.stringify(cart);
@@ -231,12 +245,20 @@ function App() {
     W(w);
     M(d ? "编辑菜谱" : "新增菜谱");
   }
-  function dish(d: Dish) {
+  function dish(d: Dish, index: number) {
     const miss = need(d),
       fav = s.fav.includes(d.id);
     return (
-      <article key={d.id}>
+      <article key={d.id} className={"dish" + (cart[d.id] ? " picked" : "")}>
+        {theme === "极简" && (
+          <span className="number">{String(index + 1).padStart(2, "0")}</span>
+        )}
+        {theme === "日式" && <span className="seal">{d.cat.slice(0, 2)}</span>}
+        {theme === "外卖" && (
+          <span className="tag">{miss.length ? "需采购" : "可现做"}</span>
+        )}
         <div className="grow">
+          {theme === "甜美" && <span className="tag">{d.cat}</span>}
           <strong>{d.name}</strong>
           <small>{d.items.join(" · ")}</small>
           {miss.length > 0 && (
@@ -277,8 +299,18 @@ function App() {
       </div>
     );
   }
+  const mono = theme === "极简",
+    express = theme === "外卖",
+    zen = theme === "日式";
+  const artwork = express ? (
+    courier()
+  ) : zen ? (
+    landscape()
+  ) : mono ? null : (
+    <img src="./chef.svg" alt="" />
+  );
   const palette = (
-    <button className="pill" onClick={() => M("切换主题")}>
+    <button className="pill" title="切换主题" onClick={() => M("切换主题")}>
       <Palette />
       {theme}
       <ChevronRight size={14} />
@@ -290,13 +322,48 @@ function App() {
     chef ? "厨房订单" : "我的订单",
     "我的",
   ];
+  const navigation = (
+    <nav>
+      {[chef ? Refrigerator : House, BookOpen, ClipboardList, UserRound].map(
+        (Icon, i) => (
+          <button
+            key={i}
+            className={page === i ? "active" : ""}
+            aria-label={nav[i]}
+            onClick={() => go(i)}
+          >
+            <Icon />
+            {nav[i]}
+            {i === 2 && active.length > 0 && <sup>{active.length}</sup>}
+          </button>
+        ),
+      )}
+    </nav>
+  );
   function menu() {
+    const options = ["全部", "食材齐全", ...(chef ? [] : ["收藏"]), ...cats];
+    const selectCategory = (v: string) => {
+      C(v);
+      const menu = document.querySelector(".menu");
+      if (express && menu && menu.getBoundingClientRect().top < 50)
+        menu.scrollIntoView({ block: "start" });
+    };
     return (
       <>
         {page === 0 ? (
           <header>
             <div>
-              <h1>今天想吃什么？</h1>
+              {mono && <small>{days[0].replaceAll("-", " / ")}</small>}
+              {express && <span className="open">营业中 · 家庭厨房</span>}
+              <h1>
+                {mono
+                  ? "今日菜单"
+                  : express
+                    ? "养猪小馆"
+                    : zen
+                      ? "今日食单"
+                      : "今天想吃什么？"}
+              </h1>
               <p>
                 有 <b>{ready.length}</b> 道菜食材齐全
               </p>
@@ -311,7 +378,7 @@ function App() {
                 帮我选菜
               </button>
             </div>
-            <img src="./chef.svg" />
+            {artwork}
           </header>
         ) : (
           <div className="row">
@@ -340,14 +407,50 @@ function App() {
           )}
         </label>
         <div className="menu">
-          {filters(
-            ["全部", "食材齐全", ...(chef ? [] : ["收藏"]), ...cats],
-            cat,
-            C,
+          {mono ? (
+            <div className="monoTools">
+              <select
+                aria-label="筛选类别"
+                value={cat}
+                onChange={(e) => C(e.target.value)}
+              >
+                {options.map((v) => (
+                  <option key={v} value={v}>
+                    {v === "全部" ? "全部类别" : v}
+                  </option>
+                ))}
+              </select>
+              <button
+                aria-pressed={cat === "食材齐全"}
+                onClick={() => C(cat === "食材齐全" ? "全部" : "食材齐全")}
+              >
+                <Check />
+                食材齐全
+              </button>
+              {!chef && (
+                <button
+                  aria-pressed={cat === "收藏"}
+                  onClick={() => C(cat === "收藏" ? "全部" : "收藏")}
+                >
+                  <Heart />
+                  收藏
+                </button>
+              )}
+            </div>
+          ) : (
+            filters(options, cat, selectCategory)
           )}
-          <section className="grid">
-            {list.map(dish)}
-            {!list.length && <p>没有找到符合条件的菜品</p>}
+          <section className="results">
+            {(mono || express || zen) && (
+              <div className="sectionLabel">
+                <span>{cat === "全部" ? "全部菜品" : cat}</span>
+                <small>{list.length} 道</small>
+              </div>
+            )}
+            <section className="grid">
+              {list.map(dish)}
+              {!list.length && <p>没有找到符合条件的菜品</p>}
+            </section>
           </section>
         </div>
       </>
@@ -375,7 +478,7 @@ function App() {
               更新食材
             </button>
           </div>
-          <img src="./chef.svg" />
+          {artwork}
         </header>
         <h2>冰箱里有</h2>
         <div className="box">
@@ -469,14 +572,34 @@ function App() {
       );
     const update = (status: number) => save({ op: "status", id: o.id, status });
     return (
-      <div className="box" key={o.id}>
+      <div className="box orderSlip" key={o.id}>
         <div className="row">
           <strong>
             {o.date} · {o.meal}
           </strong>
           <b>{statuses[o.status]}</b>
         </div>
-        <p>{lines}</p>
+        {express && o.status < 4 && (
+          <div className="progress">
+            {statuses.slice(0, 4).map((text, i) => (
+              <span key={text} className={i <= o.status ? "reached" : ""}>
+                {text}
+              </span>
+            ))}
+          </div>
+        )}
+        {mono ? (
+          <p>{lines}</p>
+        ) : (
+          <div className="slipLines">
+            {o.lines.map((l) => (
+              <div className="row" key={l.id}>
+                <span>{l.name}</span>
+                <small>× {l.qty}</small>
+              </div>
+            ))}
+          </div>
+        )}
         {o.note && <p>留言 · {o.note}</p>}
         {o.status < 3 && !!miss.length && (
           <p className="warn">缺 {miss.join("、")}</p>
@@ -564,7 +687,16 @@ function App() {
           H(v === "历史订单"),
         )}
         {rows.map(order)}
-        {!rows.length && <p>暂无{history ? "历史" : "进行中"}订单</p>}
+        {!rows.length && (
+          <div className="emptyOrders">
+            {mono ? <ClipboardList /> : artwork}
+            <p>暂无{history ? "历史" : "进行中"}订单</p>
+            <button className="primary" onClick={() => go(0)}>
+              {chef ? "查看今日食材" : "去选菜"}
+              <ArrowRight />
+            </button>
+          </div>
+        )}
       </>
     );
   }
@@ -666,18 +798,19 @@ function App() {
             {themes.map((v, i) => (
               <button
                 key={v}
-                className="link"
+                className="link themeOption"
+                aria-label={v}
                 onClick={() => {
                   T(v);
+                  window.scrollTo(0, 0);
                   M("");
                 }}
               >
-                <i
-                  style={{
-                    background: ["#fa8e99", "#262626", "#ffbf22", "#799375"][i],
-                  }}
-                />
-                {v}
+                <span className={"sample sample" + i}>{mark(v)}</span>
+                <span>
+                  {v}
+                  <small>{descriptions[i]}</small>
+                </span>
                 {theme === v && <Check />}
               </button>
             ))}
@@ -879,42 +1012,11 @@ function App() {
   return (
     <>
       {!role ? (
-        <main className="landing">
-          <div className="topTheme">{palette}</div>
-          <section className="ticket">
-            <div className="stitch">
-              <div className="kicker">
-                <span />
-                两个人的小厨房
-                <span />
-              </div>
-              <img src="./chef.svg" alt="小猪厨师端上热饭" />
-              <h1>养猪计划</h1>
-              <p>一日三餐，四季与你</p>
-              <div className="divider">
-                <Heart fill="currentColor" size={17} />
-              </div>
-              <button className="primary choice" onClick={() => choose("顾客")}>
-                <Utensils />
-                我来点菜
-                <ArrowRight />
-              </button>
-              <button className="choice" onClick={() => choose("厨师")}>
-                <ChefHat />
-                我是厨师
-                <ArrowRight />
-              </button>
-            </div>
-          </section>
-          <small>随时可以在「我的」里切换角色</small>
-        </main>
+        <Welcome theme={theme} palette={palette} choose={choose} />
       ) : (
-        <main className="app">
+        <main className="app" data-page={page}>
           <div className="bar row">
-            <b>
-              <img src="./chef.svg" />
-              养猪计划
-            </b>
+            <b>{mark(theme)}养猪计划</b>
             <button
               onClick={() => {
                 refresh();
@@ -926,6 +1028,7 @@ function App() {
             </button>
             {palette}
           </div>
+          {(mono || express) && navigation}
           {error && <p className="warn">{error}</p>}
           {page === 0 && chef ? (
             inventory()
@@ -940,7 +1043,7 @@ function App() {
                   <h1>{chef ? "厨师" : "顾客"}</h1>
                   <p>两个人的小厨房</p>
                 </div>
-                <img src="./chef.svg" />
+                {artwork}
               </header>
               <button className="link" onClick={() => M("许愿池")}>
                 <Sparkles />
@@ -989,32 +1092,21 @@ function App() {
             </>
           )}
           <footer>
-            {!chef && page < 2 && (count > 0 || editing) && (
-              <button className="primary cart" onClick={() => M("确认菜单")}>
+            {!chef && page < 2 && (count > 0 || editing || express) && (
+              <button
+                className="primary cart"
+                disabled={!count && !editing}
+                onClick={() => M("确认菜单")}
+              >
                 <ShoppingBasket />
-                已选 {count} 份 <span>{editing ? "修改订单" : "查看菜单"}</span>
+                已选 {count} 份{" "}
+                <span>
+                  {editing ? "修改订单" : count ? "查看菜单" : "请选择菜品"}
+                </span>
                 <ArrowRight />
               </button>
             )}
-            <nav>
-              {[
-                chef ? Refrigerator : House,
-                BookOpen,
-                ClipboardList,
-                UserRound,
-              ].map((Icon, i) => (
-                <button
-                  key={i}
-                  className={page === i ? "active" : ""}
-                  aria-label={nav[i]}
-                  onClick={() => go(i)}
-                >
-                  <Icon />
-                  {nav[i]}
-                  {i === 2 && active.length > 0 && <sup>{active.length}</sup>}
-                </button>
-              ))}
-            </nav>
+            {!mono && !express && navigation}
           </footer>
         </main>
       )}
