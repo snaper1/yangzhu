@@ -55,6 +55,8 @@ import {
   courier,
 } from "./Themes.tsx";
 import "./themes.css";
+import "./collection.css";
+import { Art, findStyle, FilterBar } from "./Collection.tsx";
 const cats = unique(seed.map((d) => d.cat));
 const uid = () => crypto.randomUUID();
 const modes = {
@@ -250,6 +252,20 @@ function App() {
       fav = s.fav.includes(d.id);
     return (
       <article key={d.id} className={"dish" + (cart[d.id] ? " picked" : "")}>
+        {theme === "夜曲" && (
+          <span className={"album art" + (index % 6)} aria-hidden>
+            {d.cat.slice(0, 1)}
+          </span>
+        )}
+        {theme === "食报" && (
+          <span className="columnNo">{String(index + 1).padStart(2, "0")}</span>
+        )}
+        {theme === "极光" && (
+          <span
+            className={"signal " + (miss.length ? "absent" : "")}
+            aria-hidden
+          />
+        )}
         {theme === "极简" && (
           <span className="number">{String(index + 1).padStart(2, "0")}</span>
         )}
@@ -258,7 +274,9 @@ function App() {
           <span className="tag">{miss.length ? "需采购" : "可现做"}</span>
         )}
         <div className="grow">
-          {theme === "甜美" && <span className="tag">{d.cat}</span>}
+          {(theme === "甜美" || theme === "拼贴") && (
+            <span className="tag">{d.cat}</span>
+          )}
           <strong>{d.name}</strong>
           <small>{d.items.join(" · ")}</small>
           {miss.length > 0 && (
@@ -302,7 +320,11 @@ function App() {
   const mono = theme === "极简",
     express = theme === "外卖",
     zen = theme === "日式";
-  const artwork = express ? (
+  const style = findStyle(theme);
+  const topNav = mono || express || theme === "食报";
+  const artwork = style ? (
+    <Art theme={theme} />
+  ) : express ? (
     courier()
   ) : zen ? (
     landscape()
@@ -356,13 +378,15 @@ function App() {
               {mono && <small>{days[0].replaceAll("-", " / ")}</small>}
               {express && <span className="open">营业中 · 家庭厨房</span>}
               <h1>
-                {mono
-                  ? "今日菜单"
-                  : express
-                    ? "养猪小馆"
-                    : zen
-                      ? "今日食单"
-                      : "今天想吃什么？"}
+                {style
+                  ? style.title
+                  : mono
+                    ? "今日菜单"
+                    : express
+                      ? "养猪小馆"
+                      : zen
+                        ? "今日食单"
+                        : "今天想吃什么？"}
               </h1>
               <p>
                 有 <b>{ready.length}</b> 道菜食材齐全
@@ -407,7 +431,28 @@ function App() {
           )}
         </label>
         <div className="menu">
-          {mono ? (
+          {style ? (
+            <FilterBar
+              theme={theme}
+              options={options}
+              cat={cat}
+              choose={selectCategory}
+              ready={ready.length}
+              total={s.dishes.length}
+              chef={chef}
+              random={() => {
+                const one = draw(ready, "任");
+                if (!one.length) {
+                  msg("当前没有食材齐全的菜品");
+                  return;
+                }
+                G("随机一道");
+                U(false);
+                R(one);
+                M("随机选菜");
+              }}
+            />
+          ) : mono ? (
             <div className="monoTools">
               <select
                 aria-label="筛选类别"
@@ -441,7 +486,7 @@ function App() {
             filters(options, cat, selectCategory)
           )}
           <section className="results">
-            {(mono || express || zen) && (
+            {(mono || express || zen || theme === "食报") && (
               <div className="sectionLabel">
                 <span>{cat === "全部" ? "全部菜品" : cat}</span>
                 <small>{list.length} 道</small>
@@ -794,7 +839,7 @@ function App() {
         return checkout();
       case "切换主题":
         return (
-          <>
+          <div className="themeGrid">
             {themes.map((v, i) => (
               <button
                 key={v}
@@ -814,7 +859,7 @@ function App() {
                 {theme === v && <Check />}
               </button>
             ))}
-          </>
+          </div>
         );
       case "采购清单":
         return (
@@ -1028,7 +1073,7 @@ function App() {
             </button>
             {palette}
           </div>
-          {(mono || express) && navigation}
+          {topNav && navigation}
           {error && <p className="warn">{error}</p>}
           {page === 0 && chef ? (
             inventory()
@@ -1106,7 +1151,7 @@ function App() {
                 <ArrowRight />
               </button>
             )}
-            {!mono && !express && navigation}
+            {!topNav && navigation}
           </footer>
         </main>
       )}

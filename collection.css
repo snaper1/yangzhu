@@ -1,0 +1,1075 @@
+.themeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+#root .themeGrid .themeOption {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0;
+  padding: 8px;
+  position: relative;
+  gap: 7px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  justify-content: flex-start;
+}
+.themeGrid .sample {
+  width: 100%;
+  height: 56px;
+}
+.themeGrid .themeOption small {
+  font-size: 11px;
+  margin-top: 2px;
+}
+.themeGrid .themeOption > svg {
+  position: absolute;
+  right: 10px;
+  top: 71px;
+  background: var(--btn);
+  color: var(--on);
+  padding: 3px;
+  border-radius: 50%;
+}
+.sample4 {
+  background: repeating-radial-gradient(circle, #121212 0 3px, #272727 3px 4px);
+  color: #1ed760;
+}
+.sample5 {
+  background: linear-gradient(
+    120deg,
+    #dceeb1 33%,
+    #c5b0f4 33% 65%,
+    #f3c9b6 65%
+  );
+  color: black;
+}
+.sample6 {
+  background: repeating-linear-gradient(90deg, #111 0 10%, white 10% 20%);
+  color: black;
+}
+.sample6 svg {
+  background: white;
+  box-shadow: 0 0 0 6px white;
+}
+.sample7 {
+  background: linear-gradient(145deg, #ffb87c, #ec8cee, #665efd, #94eaff);
+  color: white;
+}
+.newEntry {
+  width: min(100%, 440px);
+  text-align: center;
+}
+.newEntry h1 {
+  font-size: clamp(43px, 12vw, 64px);
+  line-height: 1.2;
+}
+.indexTabs,
+.playlist,
+.metrics,
+.pickCategory {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.indexTabs {
+  overflow: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+  padding: 6px 0 16px;
+}
+.pickCategory {
+  position: relative;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.pickCategory select {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pickCategory:focus-within {
+  outline: 2px solid var(--accent);
+}
+.pickCategory svg:last-of-type {
+  width: 14px;
+}
+:is(
+  [data-theme="夜曲"],
+  [data-theme="拼贴"],
+  [data-theme="食报"],
+  [data-theme="极光"]
+) {
+  --check: transparent;
+  & .bar b {
+    gap: 6px;
+  }
+  & .bar button {
+    white-space: nowrap;
+  }
+  & .app header > div:first-child {
+    position: relative;
+    z-index: 1;
+  }
+  & header h1 {
+    font-size: clamp(26px, 7vw, 40px);
+    line-height: 1.25;
+  }
+  & .sheet .dish .album,
+  & .sheet .columnNo {
+    display: none;
+  }
+  & .emptyOrders > svg {
+    width: 170px;
+    height: auto;
+    display: block;
+    margin: auto;
+  }
+  & .choice {
+    margin: 0;
+    box-shadow: none;
+    letter-spacing: 1px;
+  }
+}
+[data-theme="夜曲"] {
+  color-scheme: dark;
+  --bg: #121212;
+  --ink: #fff;
+  --mute: #bbb;
+  --paper: #1f1f1f;
+  --light: #303030;
+  --line: #383838;
+  --accent: #1ed760;
+  --btn: #1ed760;
+  --on: #071c0d;
+  --radius: 9px;
+  --shadow: none;
+  & .landing {
+    background: radial-gradient(ellipse at 36% 10%, #274d49, #121212 58%);
+  }
+  & .record {
+    width: min(65vw, 258px);
+    aspect-ratio: 1;
+    position: relative;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 30px;
+    background:
+      repeating-linear-gradient(140deg, transparent 0 13px, #fff2 14px 16px),
+      linear-gradient(146deg, #f79570, #b13266 40%, #1c234b 70%, #38cc98);
+    box-shadow: 0 20px 46px #0005;
+  }
+  & .record > div {
+    width: 89%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background:
+      conic-gradient(#0000, #fff3 14%, #0000 20% 52%, #fff2 66%, #0000 75%),
+      repeating-radial-gradient(#0a0a0a 0 2px, #252525 2px 3px);
+    box-shadow: 0 3px 13px #0009;
+  }
+  & .record svg {
+    width: 39%;
+    height: 39%;
+    background: #f98668;
+    color: black;
+    border-radius: 50%;
+    padding: 6%;
+    stroke-width: 1.2;
+  }
+  & .newEntry {
+    text-align: left;
+    width: min(100%, 360px);
+  }
+  & .newEntry h1 {
+    margin-top: 6px;
+    font-size: 40px;
+    font-weight: 900;
+  }
+  & .newEntry small {
+    letter-spacing: 3px;
+    font-size: 12px;
+  }
+  & .wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin: 22px 0;
+  }
+  & .wave i {
+    width: auto;
+    flex: 1;
+    background: #555;
+    border-radius: 4px;
+  }
+  & .wave i:nth-child(-n + 24) {
+    background: var(--btn);
+  }
+  & .choice {
+    border-radius: 40px;
+    height: 54px;
+    min-height: 0;
+    font-size: 16px;
+  }
+  & .choice + .choice {
+    border: 1px solid #777;
+    background: none;
+    margin-top: 12px;
+  }
+  & .app {
+    max-width: 864px;
+  }
+  & .bar b svg {
+    color: var(--btn);
+  }
+  & header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(130deg, #35325c, #872e50 86%);
+    border: none;
+    padding: 24px 6%;
+    border-radius: 12px;
+  }
+  & header p {
+    color: #eee;
+    margin: 7px 0 14px;
+  }
+  & header .record {
+    width: 35%;
+    max-width: 188px;
+    transform: rotate(14deg);
+    margin: 0;
+    background: none;
+    box-shadow: none;
+  }
+  & header .record > div {
+    width: 117%;
+    box-shadow: 0 6px 28px #0007;
+  }
+  & header .primary {
+    border-radius: 50px;
+    font-size: 14px;
+  }
+  & .search {
+    margin: 14px 0 9px;
+    background: #292929;
+    border: none;
+    border-radius: 6px;
+  }
+  & .search input {
+    background: none;
+    padding-block: 10px;
+    font-size: 14px;
+  }
+  & .playlist {
+    margin-bottom: 10px;
+    gap: 6px;
+  }
+  & .playlist > * {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 13px;
+    background: #262626;
+    gap: 4px;
+    min-height: 36px;
+  }
+  & .playlist svg {
+    width: 15px;
+  }
+  & .playlist [aria-pressed="true"] {
+    background: var(--btn);
+    color: var(--on);
+  }
+  & .playlist button:last-child:has(svg:only-child) {
+    margin-left: auto;
+    background: none;
+    color: var(--accent);
+    padding-inline: 4px;
+  }
+  & .grid {
+    gap: 0 20px;
+  }
+  & .dish {
+    border: none;
+    margin: 0;
+    background: transparent;
+    padding: 10px 0;
+  }
+  & .dish:hover,
+  & .dish.picked {
+    background: #1b1b1b;
+  }
+  & .album {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    margin-right: 6px;
+    color: #fff;
+    font: bold 23px serif;
+    text-shadow: 1px 2px #0003;
+    background:
+      radial-gradient(circle at 15% 80%, #fcaf51, transparent 50%),
+      linear-gradient(30deg, #ff4022, #761342);
+  }
+  & .art1 {
+    background: repeating-radial-gradient(
+      circle at 80% 85%,
+      #0b4161 0 4px,
+      #2478ac 4px 8px
+    );
+  }
+  & .art2 {
+    background: linear-gradient(
+      45deg,
+      #8a45c2 40%,
+      #ff7ea0 40% 65%,
+      #bd5399 65%
+    );
+  }
+  & .art3 {
+    background: repeating-linear-gradient(
+      40deg,
+      #147654 0 9px,
+      #075143 9px 16px
+    );
+  }
+  & .art4 {
+    background: conic-gradient(#77328e, #532f83, #30bdaf, #185298, #77328e);
+  }
+  & .art5 {
+    background: linear-gradient(130deg, #da6d19, #66271b);
+  }
+  & .step .primary {
+    background: none;
+    color: var(--ink);
+    border: 1px solid #888;
+    min-height: 32px;
+    width: 32px;
+  }
+  & .picked .step .primary {
+    color: var(--accent);
+    border-color: currentColor;
+  }
+  & .warn {
+    color: #ffb879;
+  }
+  & .cart {
+    border-radius: 8px;
+    background: #245747;
+    color: white;
+    margin-bottom: 2px;
+  }
+  & nav {
+    background: #171717f7;
+    border: 0;
+    border-radius: 0;
+  }
+  & .link {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    padding-inline: 0;
+  }
+  & .orderSlip {
+    border: none;
+    border-left: 4px solid var(--accent);
+  }
+  & .orderSlip .slipLines {
+    counter-reset: track;
+  }
+  & .slipLines .row {
+    justify-content: flex-start;
+  }
+  & .slipLines .row:before {
+    counter-increment: track;
+    content: counter(track, decimal-leading-zero);
+    color: var(--mute);
+    font-size: 12px;
+  }
+  & .slipLines small {
+    margin-left: auto;
+  }
+}
+[data-theme="拼贴"] {
+  --bg: white;
+  --ink: #090909;
+  --mute: #444;
+  --paper: white;
+  --light: #dceeb1;
+  --line: #111;
+  --accent: #111;
+  --btn: black;
+  --on: white;
+  --radius: 3px;
+  --shadow: none;
+  & .landing {
+    background-color: #f7f7f5;
+    background-image: radial-gradient(#ddd 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  & .newEntry {
+    background: #dceeb1;
+    border: 2px solid;
+    box-shadow: 6px 6px 0 black;
+    position: relative;
+  }
+  & .cutTitle {
+    padding: 42px 0 22px;
+  }
+  & .cutTitle h1 {
+    font-size: clamp(48px, 14vw, 78px);
+    font-weight: 1000;
+    letter-spacing: -0.06em;
+    transform: rotate(-5deg);
+  }
+  & .cutTitle span {
+    position: absolute;
+    right: 14px;
+    top: -15px;
+    transform: rotate(9deg);
+    background: #ff3d8b;
+    padding: 7px 18px;
+    border: 2px solid;
+    border-radius: 100%;
+    font-weight: bold;
+  }
+  & .paperCuts {
+    width: 88%;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+  }
+  & .roles {
+    display: flex;
+    border-top: 2px solid;
+  }
+  & .choice {
+    padding: 16px 0;
+    flex-direction: column;
+    border: 0;
+    background: #c5b0f4;
+    font-size: 16px;
+    gap: 6px;
+    border-radius: 0;
+  }
+  & .choice.primary {
+    background: #111;
+  }
+  & .choice svg:last-child {
+    display: none;
+  }
+  & .app {
+    background-image: radial-gradient(#ddd 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  & .bar {
+    background: white;
+  }
+  & header {
+    background: #c5b0f4;
+    padding: 20px 4%;
+    border: 1.5px solid;
+    border-radius: 0;
+    position: relative;
+  }
+  & header .paperCuts {
+    width: 44%;
+    max-width: 222px;
+    margin: 0;
+  }
+  & header p {
+    color: black;
+  }
+  & header .primary {
+    border-radius: 32px;
+    font-size: 14px;
+  }
+  & .indexTabs button {
+    border: 1px solid;
+    border-radius: 30px;
+    min-height: 36px;
+    padding: 4px 14px;
+    background: white;
+    font-size: 14px;
+  }
+  & .indexTabs [aria-pressed="true"] {
+    background: #111;
+    color: white;
+    border-color: #111;
+  }
+  & .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  & .grid .dish {
+    flex-wrap: wrap;
+    align-content: space-between;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    padding: 15px 12px 10px;
+    gap: 4px;
+    background: #dceeb1;
+  }
+  & .grid .dish:nth-child(5n + 2) {
+    background: #f3c9b6;
+    border-radius: 32px 0 0 0;
+  }
+  & .grid .dish:nth-child(5n + 3) {
+    background: #efd4d4;
+    border-radius: 0 0 0 28px;
+  }
+  & .grid .dish:nth-child(5n + 4) {
+    background: #c5b0f4;
+  }
+  & .grid .dish:nth-child(5n) {
+    background: #c8e6cd;
+    border-radius: 0 26px 26px 0;
+  }
+  & .grid .dish:nth-child(3n + 1) {
+    grid-column: span 2;
+    align-content: center;
+  }
+  & .grid .dish:not(:nth-child(3n + 1)) .grow {
+    flex-basis: 100%;
+  }
+  & .grid .dish .step {
+    margin-left: auto;
+    gap: 3px;
+  }
+  & .grid .dish > button {
+    padding: 3px;
+    color: #111;
+  }
+  & .dish .tag {
+    border: 1px solid;
+    border-radius: 40px;
+    background: #fff5;
+    margin-bottom: 5px;
+  }
+  & .dish strong {
+    font-size: 18px;
+    letter-spacing: -0.03em;
+  }
+  & .grid .picked {
+    box-shadow: inset 0 0 0 2px;
+  }
+  & .step button {
+    min-height: 32px;
+    width: 32px;
+  }
+  & .cart {
+    border-radius: 0;
+    background: #111;
+  }
+  & nav {
+    border: 1.5px solid;
+    padding: 0;
+    gap: 0;
+    border-radius: 0;
+    max-width: min(94%, 930px);
+    margin-bottom: calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 4px 4px #111;
+  }
+  & nav button {
+    padding: 12px 0;
+    border-radius: 0;
+    border-right: 1px solid;
+    color: black;
+  }
+  & nav button:last-child {
+    border: 0;
+  }
+  & nav .active {
+    background: #dceeb1;
+  }
+  & .liked svg {
+    color: #b10052;
+  }
+  & .orderSlip {
+    box-shadow: 4px 4px #111;
+    margin-bottom: 20px;
+    background: #f4ecd6;
+  }
+  & .orderSlip b {
+    background: #dceeb1;
+    border: 1px solid;
+    padding: 5px 10px;
+    transform: rotate(4deg);
+  }
+  & .link:nth-child(odd) {
+    background: #efd4d4;
+  }
+  & .link:nth-child(even) {
+    background: #c8e6cd;
+  }
+}
+[data-theme="食报"] {
+  --bg: white;
+  --ink: black;
+  --paper: white;
+  --line: #ddd;
+  --mute: #595959;
+  --accent: #006395;
+  --btn: #000;
+  --on: white;
+  --radius: 0;
+  --shadow: none;
+  --light: #eee;
+  font-family: "Songti SC", "Noto Serif CJK SC", serif;
+  & button,
+  & small,
+  & .bar,
+  & .dateline,
+  & .sectionLabel {
+    font-family: system-ui, sans-serif;
+  }
+  & .landing {
+    padding-inline: 6vw;
+  }
+  & .dateline {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-block: 1px solid;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  & .newEntry h1 {
+    font-size: clamp(56px, 17vw, 88px);
+    font-weight: 1000;
+    letter-spacing: 0.1em;
+    padding: 14px 0 15px 0.1em;
+    border-bottom: 5px double;
+    -webkit-text-stroke: 1px;
+  }
+  & .newEntry p {
+    font-size: 14px;
+    margin: 14px auto;
+    letter-spacing: 2px;
+    color: #111;
+  }
+  & .dumplings {
+    width: 80%;
+    height: auto;
+    margin: 10px auto 20px;
+  }
+  & .choice {
+    border: 0;
+    border-top: 1px solid black;
+    border-radius: 0;
+    background: white;
+    padding: 0;
+    height: 64px;
+    color: black;
+  }
+  & .choice:last-child {
+    border-bottom: 4px solid black;
+  }
+  & .choice svg:last-child {
+    color: var(--accent);
+  }
+  & .bar b {
+    background: #111;
+    color: #fff;
+    padding: 1px 4px;
+    letter-spacing: 3px;
+    font-family: serif;
+    font-size: 19px;
+  }
+  & .bar b svg {
+    display: none;
+  }
+  & .pill {
+    border: 0;
+    background: none;
+  }
+  & nav {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: white;
+    border: 0;
+    border-block: 1px solid black;
+    gap: 0;
+    padding: 0;
+    box-shadow: none;
+    margin: 0 0 14px;
+  }
+  & nav button {
+    color: #222;
+    flex-direction: row;
+    gap: 0;
+    font-size: 14px;
+  }
+  & nav button.active {
+    background: black;
+    color: white;
+  }
+  & nav svg {
+    display: none;
+  }
+  & nav sup {
+    position: static;
+    background: #006395;
+  }
+  & header {
+    padding: 6px 0 12px;
+    background: none;
+    border: 0;
+    border-bottom: 4px solid black;
+    margin: 0;
+  }
+  & header .dumplings {
+    width: 43%;
+    max-width: 256px;
+    margin: 0;
+  }
+  & header h1 {
+    letter-spacing: 0.04em;
+    font-weight: 900;
+  }
+  & header p {
+    margin: 6px 0 3px;
+  }
+  & header .primary {
+    padding: 0;
+    background: none;
+    color: var(--accent);
+    font-size: 14px;
+  }
+  & .app .search {
+    border: 0;
+    background: #f5f5f5;
+    margin: 12px 0;
+  }
+  & .search input {
+    background: none;
+    font: 14px system-ui;
+  }
+  & .indexTabs {
+    gap: 0;
+    padding: 0 0 8px;
+  }
+  & .indexTabs button {
+    padding: 0 12px;
+    font-size: 14px;
+    min-height: 28px;
+    border-right: 1px solid #ddd;
+  }
+  & .indexTabs button:first-child {
+    padding-left: 0;
+  }
+  & .indexTabs button[aria-pressed="true"] {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  & .sectionLabel {
+    border-block: 1px solid;
+    padding: 5px 0;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 0;
+  }
+  & .grid {
+    gap: 0 22px;
+  }
+  & .grid .dish {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    margin: 0;
+    padding: 18px 0;
+    align-items: center;
+    gap: 3px;
+  }
+  & .columnNo {
+    font:
+      italic 19px Georgia,
+      serif;
+    color: var(--accent);
+    padding-right: 8px;
+  }
+  & .dish strong {
+    font-size: 19px;
+  }
+  & .step button {
+    border-radius: 0;
+    min-height: 32px;
+    width: 32px;
+  }
+  & .step .primary {
+    background: none;
+    color: var(--accent);
+    border: 1px solid;
+  }
+  & .link,
+  & .orderSlip {
+    border: 0;
+    border-bottom: 1px solid black;
+    padding: 12px 0;
+    margin: 6px 0;
+  }
+  & .orderSlip {
+    border-top: 4px solid black;
+  }
+  & .cart {
+    border-radius: 0;
+    background: black;
+    margin-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+}
+[data-theme="极光"] {
+  --bg: #f5f8ff;
+  --ink: #0d253d;
+  --paper: #fff;
+  --line: #e2e7f2;
+  --mute: #566781;
+  --accent: #533afd;
+  --btn: #533afd;
+  --on: white;
+  --radius: 16px;
+  --shadow: 0 6px 15px #3545840a;
+  --light: #e4e6ff;
+  --mesh:
+    radial-gradient(ellipse at 0% 90%, #fff9ef 0%, transparent 62%),
+    radial-gradient(ellipse at 80% 0%, #fd92b8 0%, transparent 49%),
+    linear-gradient(144deg, #9adfff 5%, #b9b9f9 38%, #9071ff 66%, #ffd793);
+  & .landing {
+    background:
+      linear-gradient(165deg, transparent 46%, var(--bg) 46.2%), var(--mesh);
+  }
+  & .newEntry {
+    position: relative;
+    padding: 110px 26px 26px;
+    background: #ffffffde;
+    backdrop-filter: blur(16px);
+    border: 1px solid white;
+    border-radius: 28px;
+    box-shadow: 0 26px 54px #3c42891a;
+  }
+  & .newEntry h1 {
+    font-weight: 400;
+    letter-spacing: -0.05em;
+  }
+  & .newEntry p {
+    margin: 12px 0 32px;
+  }
+  & .rings {
+    width: 180px;
+    aspect-ratio: 1;
+    position: relative;
+  }
+  & .rings span {
+    position: absolute;
+    inset: 27% 0;
+    border: 2px solid transparent;
+    border-radius: 100%;
+    background:
+      linear-gradient(115deg, #fff2, #fff1) padding-box,
+      linear-gradient(55deg, #5031ed, #fdb6ee, #6b5aff, #83f1ff) border-box;
+    mask:
+      linear-gradient(white 0 0) padding-box exclude,
+      linear-gradient(white 0 0);
+  }
+  & .newEntry .rings {
+    position: absolute;
+    left: 50%;
+    top: -90px;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 10px 8px #665efd66);
+  }
+  & .choice {
+    border-radius: 40px;
+    font-size: 16px;
+    min-height: 52px;
+  }
+  & .choice + .choice {
+    margin-top: 12px;
+    color: var(--accent);
+    background: white;
+  }
+  & .app {
+    max-width: 912px;
+  }
+  & .bar b svg {
+    color: var(--accent);
+  }
+  & header {
+    background: var(--mesh);
+    position: relative;
+    border: none;
+    isolation: isolate;
+    padding: 22px 5%;
+    border-radius: 24px;
+  }
+  & header:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, #fff9 22%, transparent 80%);
+  }
+  & header .rings {
+    position: absolute;
+    right: -4%;
+    width: 47%;
+    max-width: 260px;
+  }
+  & header .rings span {
+    background: linear-gradient(100deg, #ffffff, #f7ebff8a, #fff) border-box;
+  }
+  & header h1 {
+    font-weight: 500;
+    letter-spacing: -0.05em;
+  }
+  & header p {
+    margin-top: 6px;
+    color: var(--ink);
+  }
+  & header .primary {
+    border-radius: 30px;
+    font-size: 14px;
+  }
+  & .search {
+    margin: 12px 0;
+  }
+  & .metrics {
+    margin: 0 0 14px;
+    align-items: stretch;
+  }
+  & .metrics > * {
+    flex: 1;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    font-size: 12px;
+    flex-direction: column;
+    text-align: left;
+    gap: 4px;
+    padding: 10px;
+    color: var(--mute);
+    box-shadow: var(--shadow);
+    align-items: flex-start;
+  }
+  & .metrics strong {
+    font: 600 24px system-ui;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  & .metrics [aria-pressed="true"] {
+    border-color: var(--accent);
+    background: #ececff;
+    color: var(--accent);
+  }
+  & .metrics .pickCategory {
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+  }
+  & .pickCategory svg:last-of-type {
+    display: none;
+  }
+  & .grid {
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+    background: white;
+    gap: 0;
+  }
+  & .dish {
+    padding: 15px 12px;
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+    border-bottom: 1px solid var(--line);
+    box-shadow: none;
+  }
+  & .signal {
+    width: 8px;
+    height: 8px;
+    background: #11ae8b;
+    box-shadow: 0 0 0 4px #e1faf3;
+    border-radius: 100%;
+    margin-inline: 4px 9px;
+  }
+  & .absent {
+    background: #dd7d18;
+    box-shadow: 0 0 0 4px #fff1df;
+  }
+  & .step .primary {
+    border-radius: 11px;
+    background: var(--light);
+    color: var(--accent);
+  }
+  & .picked .step .primary {
+    background: var(--btn);
+    color: white;
+  }
+  & nav {
+    background: #ffffffee;
+    backdrop-filter: blur(16px);
+    border-radius: 24px;
+    padding: 6px;
+    max-width: min(94%, 864px);
+    margin-bottom: calc(12px + env(safe-area-inset-bottom));
+    box-shadow: 0 8px 32px #32387820;
+  }
+  & nav .active {
+    background: var(--light);
+  }
+  & .orderSlip .row b {
+    background: var(--light);
+    border-radius: 40px;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  & .emptyOrders .rings {
+    margin: auto;
+  }
+}
+@media (max-width: 370px) {
+  [data-theme="拼贴"] .grid .dish {
+    padding-inline: 7px;
+  }
+  [data-theme="夜曲"] .playlist > * {
+    padding-inline: 7px;
+  }
+  [data-theme="夜曲"] .album {
+    width: 32px;
+    height: 34px;
+    font-size: 15px;
+  }
+  [data-theme="夜曲"] header {
+    padding: 18px 12px;
+  }
+  [data-theme="食报"] .bar b {
+    font-size: 15px;
+  }
+}
+@media (min-width: 720px) {
+  [data-theme="拼贴"] .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  [data-theme="食报"] .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-theme="极光"] .metrics > * {
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    gap: 12px;
+    font-size: 14px;
+  }
+}

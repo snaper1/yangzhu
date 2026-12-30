@@ -10,12 +10,20 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { today } from "./core.ts";
-export const themes = ["甜美", "极简", "外卖", "日式"];
+import { collection, Entry, findStyle } from "./Collection.tsx";
+export const themes = [
+  "甜美",
+  "极简",
+  "外卖",
+  "日式",
+  ...collection.map((x) => x.name),
+];
 export const descriptions = [
   "手账卡片 · 双列选菜",
   "黑白清单 · 顶部导航",
   "快捷点单 · 分栏菜单",
   "山水食堂 · 竖排品类",
+  ...collection.map((x) => x.desc),
 ];
 const stamp = today().slice(5).replace("-", " / ");
 export function landscape() {
@@ -174,6 +182,8 @@ export function courier() {
   );
 }
 export function mark(theme: string) {
+  const Icon = findStyle(theme)?.icon;
+  if (Icon) return <Icon />;
   return theme === "甜美" ? (
     <img src="./chef.svg" alt="" />
   ) : theme === "日式" ? (
@@ -218,7 +228,9 @@ export function Welcome({
   return (
     <main className="landing">
       <div className="topTheme">{palette}</div>
-      {theme === "甜美" ? (
+      {findStyle(theme) ? (
+        <Entry theme={theme} actions={actions} />
+      ) : theme === "甜美" ? (
         <section className="ticket">
           <div className="stitch">
             <div className="kicker">

@@ -5,7 +5,16 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 try {
-  for (const start of ["甜美", "极简", "外卖", "日式"]) {
+  for (const start of [
+    "夜曲",
+    "拼贴",
+    "食报",
+    "极光",
+    "甜美",
+    "极简",
+    "外卖",
+    "日式",
+  ]) {
     const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
     p.setDefaultTimeout(3500);
     p.on("pageerror", console.error);
@@ -20,6 +29,22 @@ try {
     await p.screenshot({ path: "/tmp/start.png" });
     await click("我来点菜");
     await p.screenshot({ path: "/tmp/menu.png" });
+    if (start === "夜曲") {
+      await click("随机抽一道现有食材能做的菜");
+      await p.locator(".sheet .dish").waitFor();
+      assert.equal(await p.locator(".sheet .dish").count(), 1);
+      await click("关闭");
+    }
+    if (start === "极光") {
+      await p.locator(".metrics button").nth(1).click();
+      assert.equal(
+        await p.locator(".grid .dish").count(),
+        Number(await p.locator(".metrics strong").nth(1).textContent()),
+      );
+      await p.getByLabel("菜品分类").selectOption("收藏");
+      await see("没有找到符合条件的菜品");
+      await p.locator(".metrics button").first().click();
+    }
     await click("添加辣椒炒肉");
     for (const theme of ["日式", "甜美", start]) {
       await p.locator(".pill").click();
