@@ -1,0 +1,46 @@
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME || "/usr/bin/chromium",
+  args: ["--no-sandbox"],
+});
+try {
+  const p = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  p.setDefaultTimeout(3500);
+  p.on("pageerror", console.error);
+  await p.goto("http://localhost:4173/");
+  const click = async (name) =>
+    p.getByRole("button", { name, exact: true }).first().click();
+  const see = async (s) => p.getByText(s, { exact: true }).first().waitFor();
+  await see("养猪计划");
+  await p.screenshot({ path: "/tmp/start.png" });
+  await click("我来点菜");
+  await p.screenshot({ path: "/tmp/menu.png" });
+  await click("添加辣椒炒肉");
+  await p.locator(".cart").click();
+  await click("确认下单");
+  await see("待接单");
+  await click("我的");
+  await click("切换角色");
+  await click("我是厨师");
+  await p.locator("nav button").nth(2).click();
+  for (const step of ["接单", "开始制作", "完成订单", "历史订单"])
+    await click(step);
+  await see("已完成");
+  await click("全部菜品");
+  await click("新增菜谱");
+  await p.getByLabel("菜名", { exact: true }).fill("自家小炒");
+  await p.locator("textarea").fill("猪肉 洋芋");
+  await click("保存菜谱");
+  await see("自家小炒");
+  for (const theme of ["极简", "外卖", "日式", "甜美"]) {
+    await p.locator(".pill").click();
+    await click(theme);
+    assert(await p.evaluate(() => document.body.scrollWidth <= innerWidth));
+  }
+  await p.reload();
+  await see("今日食材");
+  console.log("通过");
+} finally {
+  await browser.close();
+}

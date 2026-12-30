@@ -1,0 +1,6 @@
+name = "yangzhu"
+main = "worker.ts"
+compatibility_date = "2025-06-01"
+[vars]
+REPO = "snaper1/yangzhu"
+ORIGIN = "https://snaper1.github.io"

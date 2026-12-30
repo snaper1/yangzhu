@@ -6,7 +6,9 @@
   "scripts": {
     "test": "node --test test.mjs",
     "build": "tsc --noEmit && vite build --base=./",
-    "dev": "vite"
+    "dev": "vite",
+    "publish:build": "npm run build && node publish.mjs",
+    "smoke": "node smoke.mjs"
   },
   "keywords": [],
   "author": "",
@@ -20,6 +22,7 @@
   "devDependencies": {
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
     "playwright-core": "^1.66.1",
     "prettier": "^3.10.3",
     "typescript": "^7.1.2",

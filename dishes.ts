@@ -1,6 +1,6 @@
-export type Dish={id:string,name:string,items:string[],cat:string}
-const groups:Record<string,string>={
-牛肉:`辣椒炒肉 牛肉 青椒
+export type Dish = { id: string; name: string; items: string[]; cat: string };
+const groups: Record<string, string> = {
+  牛肉: `辣椒炒肉 牛肉 青椒
 土豆炖牛肉 牛肉 土豆
 鱼香肉丝 牛里脊 木耳 胡萝卜 青椒
 番茄牛腩 西红柿 牛腩
@@ -20,7 +20,7 @@ const groups:Record<string,string>={
 回锅肉 牛肉 蒜苗 豆瓣酱
 锅包肉 牛里脊 胡萝卜
 蒜苔炒肉 牛肉 蒜苔`,
-鸡肉:`土豆炖鸡 鸡肉 土豆
+  鸡肉: `土豆炖鸡 鸡肉 土豆
 宫保鸡丁 鸡肉 花生 干辣椒 花椒
 可乐鸡翅 鸡翅 可乐
 白切鸡 整鸡
@@ -40,7 +40,7 @@ const groups:Record<string,string>={
 青椒鸡丁 鸡肉 青椒
 椰子鸡 整鸡 椰子
 台式盐酥鸡 鸡腿肉 九层塔 五香粉`,
-其他:`葱爆羊肉 羊肉 大葱
+  其他: `葱爆羊肉 羊肉 大葱
 孜然羊肉 羊肉 孜然 洋葱
 红焖羊肉 羊肉 胡萝卜 八角
 手抓羊肉 羊排 花椒
@@ -60,7 +60,7 @@ const groups:Record<string,string>={
 红豆双皮奶 牛奶 鸡蛋 红豆
 桂花糖藕 莲藕 糯米 桂花
 酒酿圆子 酒酿 糯米粉`,
-海鲜:`清蒸鲈鱼 鲈鱼
+  海鲜: `清蒸鲈鱼 鲈鱼
 酸菜鱼 鱼肉 酸菜 泡椒
 水煮鱼 鱼肉 豆芽 干辣椒 花椒
 剁椒鱼头 鱼头 剁椒
@@ -80,7 +80,7 @@ const groups:Record<string,string>={
 香辣蟹 螃蟹 干辣椒 豆瓣酱
 葱烧海参 海参 大葱
 爆炒鱿鱼 鱿鱼 青椒 洋葱`,
-蔬菜:`蒜蓉上海青 上海青
+  蔬菜: `蒜蓉上海青 上海青
 酸辣土豆丝 土豆 干辣椒
 地三鲜 茄子 土豆 青椒
 干煸四季豆 四季豆 牛肉末 干辣椒
@@ -100,7 +100,7 @@ const groups:Record<string,string>={
 香菇油菜 香菇 上海青
 清炒空心菜 空心菜
 红烧冬瓜 冬瓜`,
-蛋类:`西红柿炒鸡蛋 西红柿 鸡蛋
+  蛋类: `西红柿炒鸡蛋 西红柿 鸡蛋
 蒸水蛋 鸡蛋
 青椒炒蛋 青椒 鸡蛋
 韭菜炒蛋 韭菜 鸡蛋
@@ -120,7 +120,7 @@ const groups:Record<string,string>={
 蛤蜊蒸蛋 花甲 鸡蛋
 肉末蒸蛋 牛肉末 鸡蛋
 鸡蛋抱豆腐 鸡蛋 豆腐`,
-豆制品:`麻婆豆腐 豆腐 牛肉末 豆瓣酱 花椒
+  豆制品: `麻婆豆腐 豆腐 牛肉末 豆瓣酱 花椒
 家常豆腐 豆腐 青椒 木耳
 红烧豆腐 豆腐
 肉末豆腐 牛肉末 豆腐
@@ -140,7 +140,7 @@ const groups:Record<string,string>={
 油豆腐烧白菜 油豆腐 大白菜
 韭菜炒豆干 韭菜 香干
 豆腐泡焖牛腩 油豆腐 牛腩`,
-汤类:`番茄蛋花汤 西红柿 鸡蛋
+  汤类: `番茄蛋花汤 西红柿 鸡蛋
 紫菜蛋花汤 紫菜 鸡蛋
 酸辣汤 豆腐 木耳 鸡蛋 香菇
 西湖牛肉羹 牛肉末 鸡蛋 香菜
@@ -160,7 +160,7 @@ const groups:Record<string,string>={
 银耳莲子羹 银耳 莲子 冰糖
 绿豆汤 绿豆
 红豆沙 红豆 冰糖`,
-主食:`土豆鸡蛋饼 土豆 鸡蛋 面粉
+  主食: `土豆鸡蛋饼 土豆 鸡蛋 面粉
 蛋炒饭 米饭 鸡蛋
 扬州炒饭 米饭 鸡蛋 虾仁 青豆 胡萝卜
 牛肉炒饭 牛肉 米饭 鸡蛋
@@ -180,7 +180,7 @@ const groups:Record<string,string>={
 皮蛋瘦肉粥 皮蛋 牛肉 大米
 南瓜粥 南瓜 大米
 扬州炒面 面条 鸡蛋 虾仁 上海青`,
-凉菜:`拍黄瓜 黄瓜
+  凉菜: `拍黄瓜 黄瓜
 凉拌木耳 木耳 香菜 小米辣
 皮蛋豆腐 皮蛋 豆腐
 凉拌海带丝 海带 辣椒油
@@ -199,5 +199,11 @@ const groups:Record<string,string>={
 凉拌金针菇 金针菇 黄瓜
 小葱拌豆腐 豆腐
 川北凉粉 豌豆淀粉 辣椒油
-蓑衣黄瓜 黄瓜 干辣椒`}
-export const seed:Dish[]=Object.entries(groups).flatMap(([cat,lines])=>lines.split('\n').map(line=>{const [name,...items]=line.split(' ');return {id:'菜-'+name,name,items,cat}}))
+蓑衣黄瓜 黄瓜 干辣椒`,
+};
+export const seed: Dish[] = Object.entries(groups).flatMap(([cat, lines]) =>
+  lines.split("\n").map((line) => {
+    const [name, ...items] = line.split(" ");
+    return { id: "菜-" + name, name, items, cat };
+  }),
+);

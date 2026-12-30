@@ -201,23 +201,81 @@ var groups = {
 川北凉粉 豌豆淀粉 辣椒油
 蓑衣黄瓜 黄瓜 干辣椒`
 };
-var seed = Object.entries(groups).flatMap(([cat, lines]) => lines.split("\n").map((line) => {
-  const [name, ...items] = line.split(" ");
-  return { id: "菜-" + name, name, items, cat };
-}));
+var seed = Object.entries(groups).flatMap(
+  ([cat, lines]) => lines.split("\n").map((line) => {
+    const [name, ...items] = line.split(" ");
+    return { id: "菜-" + name, name, items, cat };
+  })
+);
 
 // core.ts
 var meals = ["早餐", "午餐", "晚餐", "夜宵"];
 function today(offset = 0, now = /* @__PURE__ */ new Date()) {
-  const date = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Toronto" }).format(now);
+  const date = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "America/Toronto"
+  }).format(now);
   return new Date(Date.parse(date) + offset * 864e5).toISOString().slice(0, 10);
 }
-var aliases = new Map(Object.entries({ 番茄: "西红柿", 洋芋: "土豆", 马铃薯: "土豆", 青江菜: "上海青", 小棠菜: "上海青", 圆白菜: "包菜", 卷心菜: "包菜", 芫荽: "香菜", 苞米: "玉米", 鸡子: "鸡蛋", 鸡胸: "鸡胸肉", 鸡腿: "鸡腿肉", 花蛤: "花甲", 西红柿: "西红柿", 猪肉丝: "牛肉丝", 猪肉片: "牛肉片", 猪肉馅: "牛肉末", 猪肉末: "牛肉末", 猪肉: "牛肉", 猪排骨: "牛肋排", 猪里脊: "牛里脊", 五花肉: "牛腩", 排骨: "牛肋排", 肉末: "牛肉末", 肉丝: "牛肉", 瘦肉: "牛肉", 培根: "牛肉培根", 火腿: "牛肉火腿", 腊肠: "牛肉肠" }));
+var aliases = new Map(
+  Object.entries({
+    番茄: "西红柿",
+    洋芋: "土豆",
+    马铃薯: "土豆",
+    青江菜: "上海青",
+    小棠菜: "上海青",
+    圆白菜: "包菜",
+    卷心菜: "包菜",
+    芫荽: "香菜",
+    苞米: "玉米",
+    鸡子: "鸡蛋",
+    鸡胸: "鸡胸肉",
+    鸡腿: "鸡腿肉",
+    花蛤: "花甲",
+    西红柿: "西红柿",
+    猪肉丝: "牛肉丝",
+    猪肉片: "牛肉片",
+    猪肉馅: "牛肉末",
+    猪肉末: "牛肉末",
+    猪肉: "牛肉",
+    猪排骨: "牛肋排",
+    猪里脊: "牛里脊",
+    五花肉: "牛腩",
+    排骨: "牛肋排",
+    肉末: "牛肉末",
+    肉丝: "牛肉",
+    瘦肉: "牛肉",
+    培根: "牛肉培根",
+    火腿: "牛肉火腿",
+    腊肠: "牛肉肠"
+  })
+);
 var norm = (s) => aliases.get(s.trim()) || s.trim();
-var subs = new Map(Object.entries({ 鸡肉: ["鸡腿肉", "鸡胸肉", "整鸡"], 牛肉: ["牛腩", "牛腱子", "牛里脊", "牛肉片"], 虾: ["鲜虾", "冻虾", "虾仁"], 辣椒: ["青椒", "红椒", "螺丝椒"], 青椒: ["螺丝椒", "杭椒"], 鱼肉: ["巴沙鱼", "龙利鱼", "黑鱼", "草鱼", "鲈鱼"], 豆腐: ["嫩豆腐", "老豆腐"] }));
+var subs = new Map(
+  Object.entries({
+    鸡肉: ["鸡腿肉", "鸡胸肉", "整鸡"],
+    牛肉: ["牛腩", "牛腱子", "牛里脊", "牛肉片"],
+    虾: ["鲜虾", "冻虾", "虾仁"],
+    辣椒: ["青椒", "红椒", "螺丝椒"],
+    青椒: ["螺丝椒", "杭椒"],
+    鱼肉: ["巴沙鱼", "龙利鱼", "黑鱼", "草鱼", "鲈鱼"],
+    豆腐: ["嫩豆腐", "老豆腐"]
+  })
+);
 var unique = (a) => [...new Set(a)];
-var split = (s) => unique(s.split(/[、，,；;\s]+/).filter(Boolean).map(norm));
-var initial = () => ({ dishes: seed, stock: split("鸡胸肉 上海青 鸡蛋 土豆 青椒 西红柿 牛肉 豆腐 干辣椒 米饭 紫菜 黄瓜"), basics: split("食用油 盐 糖 生抽 老抽 醋 料酒 淀粉 葱 姜 蒜 胡椒粉 香油"), fav: [], orders: [], requests: [], rev: 0 });
+var split = (s) => unique(
+  s.split(/[、，,；;\s]+/).filter(Boolean).map(norm)
+);
+var initial = () => ({
+  dishes: seed,
+  stock: split(
+    "鸡胸肉 上海青 鸡蛋 土豆 青椒 西红柿 牛肉 豆腐 干辣椒 米饭 紫菜 黄瓜"
+  ),
+  basics: split("食用油 盐 糖 生抽 老抽 醋 料酒 淀粉 葱 姜 蒜 胡椒粉 香油"),
+  fav: [],
+  orders: [],
+  requests: [],
+  rev: 0
+});
 function check(ok, msg = "请检查输入内容") {
   if (!ok) throw Error(msg);
 }
@@ -227,20 +285,35 @@ function str(s, n = 32, empty = false) {
 }
 function foods(arr, max = 300) {
   check(Array.isArray(arr) && arr.length <= max);
-  return unique(arr.map((i) => {
-    const s = norm(str(i, 20));
-    check(!/猪|五花|肥肠|^排骨|^肉馅|^肉片|^腊味|^火腿肉|培根(?!肉)$|^火腿肠$|腊肉|^香肠$|^里脊$|^肉$|^火腿片$/.test(s) || s === "牛肉培根", "请明确使用牛肉、鸡肉等非猪肉食材");
-    return s;
-  }));
+  return unique(
+    arr.map((i) => {
+      const s = norm(str(i, 20));
+      check(
+        !/猪|五花|肥肠|^排骨|^肉馅|^肉片|^腊味|^火腿肉|培根(?!肉)$|^火腿肠$|腊肉|^香肠$|^里脊$|^肉$|^火腿片$/.test(
+          s
+        ) || s === "牛肉培根",
+        "请明确使用牛肉、鸡肉等非猪肉食材"
+      );
+      return s;
+    })
+  );
 }
 function apply(prev, a) {
   const s = structuredClone(prev), id = str(a.id, 80), d = s.dishes.find((d2) => d2.id === id), o = s.orders.find((o2) => o2.id === id), w = s.requests.find((w2) => w2.id === id);
   check(/^[\w\u4e00-\u9fff-]+$/.test(id) && !(id in Object.prototype));
   switch (a.op) {
     case "save": {
-      const dish = { id, name: str(a.name), items: foods(a.items, 24), cat: str(a.cat, 10) };
+      const dish = {
+        id,
+        name: str(a.name),
+        items: foods(a.items, 24),
+        cat: str(a.cat, 10)
+      };
       check(dish.items.length, "请填写食材");
-      check(!s.dishes.some((x) => x.name === dish.name && x.id !== id), "已有同名菜品");
+      check(
+        !s.dishes.some((x) => x.name === dish.name && x.id !== id),
+        "已有同名菜品"
+      );
       if (d) Object.assign(d, dish);
       else s.dishes.unshift(dish);
       if (a.wish) {
@@ -265,7 +338,12 @@ function apply(prev, a) {
       break;
     case "wish":
       check(!w);
-      s.requests.unshift({ id, name: str(a.name), note: str(a.note, 200, true), status: 0 });
+      s.requests.unshift({
+        id,
+        name: str(a.name),
+        note: str(a.note, 200, true),
+        status: 0
+      });
       break;
     case "respond":
       check(w && w.status !== 4 && [1, 2, 3].includes(a.status));
@@ -273,7 +351,10 @@ function apply(prev, a) {
       break;
     case "order": {
       check(!o || o.status === 0, "已接单，无法修改");
-      check(meals.includes(a.meal) && Array.from({ length: 8 }, (_, i) => today(i)).includes(a.date), "请选择今天至七天内的餐次");
+      check(
+        meals.includes(a.meal) && Array.from({ length: 8 }, (_, i) => today(i)).includes(a.date),
+        "请选择今天至七天内的餐次"
+      );
       const lines = Object.entries(a.cart).map(([key, qty]) => {
         const dish = s.dishes.find((x) => x.id === key);
         check(dish, "菜品已删除，请移除后重试");
@@ -281,13 +362,23 @@ function apply(prev, a) {
         return { ...dish, qty };
       });
       check(lines.length && lines.length <= 50, "请选择 1 至 50 道菜");
-      const order = { id, date: a.date, meal: a.meal, note: str(a.note, 200, true), lines, status: 0 };
+      const order = {
+        id,
+        date: a.date,
+        meal: a.meal,
+        note: str(a.note, 200, true),
+        lines,
+        status: 0
+      };
       if (o) Object.assign(o, order);
       else s.orders.unshift(order);
       break;
     }
     case "status":
-      check(o && o.status < 3 && (a.status === 4 || a.status === o.status + 1), "订单状态已变化");
+      check(
+        o && o.status < 3 && (a.status === 4 || a.status === o.status + 1),
+        "订单状态已变化"
+      );
       o.status = a.status;
       break;
     default:
@@ -298,45 +389,78 @@ function apply(prev, a) {
 }
 
 // worker.ts
-var worker_default = { async fetch(req, env) {
-  env = { ...env, REPO: env.REPO || "snaper1/yangzhu", ORIGIN: env.ORIGIN || "https://snaper1.github.io" };
-  const headers = { "Access-Control-Allow-Origin": env.ORIGIN, "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Cache-Control": "no-store" };
-  const reply = (body, status = 200) => Response.json(body, { status, headers });
-  if (new URL(req.url).pathname != "/state") return reply({}, 404);
-  if (req.method === "OPTIONS") return reply({});
-  if (!["GET", "POST"].includes(req.method)) return reply({}, 405);
-  if (req.method === "POST" && (req.headers.get("origin") !== env.ORIGIN || req.headers.get("content-type") !== "application/json")) return reply({}, 403);
-  if (!env.GITHUB_TOKEN) return reply("尚未配置仓库令牌", 503);
-  const file = "https://api.github.com/repos/" + env.REPO + "/contents/data/state.json";
-  const auth = { "User-Agent": "yangzhu", "Authorization": "Bearer " + env.GITHUB_TOKEN, "Accept": "application/vnd.github+json" };
-  try {
-    const r = await fetch(file + "?ref=main", { headers: auth, cache: "no-store" });
-    if (!r.ok && r.status !== 404) throw Error();
-    const data = r.ok ? await r.json() : null;
-    const state = data ? JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(data.content), (x) => x.charCodeAt(0)))) : initial();
-    if (req.method === "GET") return reply(state);
-    const raw = await req.text();
-    if (raw.length > 16e3) return reply("请求过大", 413);
-    let next;
+var worker_default = {
+  async fetch(req, env) {
+    env = {
+      ...env,
+      REPO: env.REPO || "snaper1/yangzhu",
+      ORIGIN: env.ORIGIN || "https://snaper1.github.io"
+    };
+    const headers = {
+      "Access-Control-Allow-Origin": env.ORIGIN,
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+      "Cache-Control": "no-store"
+    };
+    const reply = (body, status = 200) => Response.json(body, { status, headers });
+    if (new URL(req.url).pathname != "/state") return reply({}, 404);
+    if (req.method === "OPTIONS") return reply({});
+    if (!["GET", "POST"].includes(req.method)) return reply({}, 405);
+    if (req.method === "POST" && (req.headers.get("origin") !== env.ORIGIN || req.headers.get("content-type") !== "application/json"))
+      return reply({}, 403);
+    if (!env.GITHUB_TOKEN) return reply("尚未配置仓库令牌", 503);
+    const file = "https://api.github.com/repos/" + env.REPO + "/contents/data/state.json";
+    const auth = {
+      "User-Agent": "yangzhu",
+      Authorization: "Bearer " + env.GITHUB_TOKEN,
+      Accept: "application/vnd.github+json"
+    };
     try {
-      const { rev, action } = JSON.parse(raw);
-      if (rev !== state.rev) return reply(state, 409);
-      next = apply(state, action);
-    } catch (e) {
-      return reply(e instanceof Error ? e.message : "输入错误", 400);
+      const r = await fetch(file + "?ref=main", {
+        headers: auth,
+        cache: "no-store"
+      });
+      if (!r.ok && r.status !== 404) throw Error();
+      const data = r.ok ? await r.json() : null;
+      const state = data ? JSON.parse(
+        new TextDecoder().decode(
+          Uint8Array.from(atob(data.content), (x) => x.charCodeAt(0))
+        )
+      ) : initial();
+      if (req.method === "GET") return reply(state);
+      const raw = await req.text();
+      if (raw.length > 16e3) return reply("请求过大", 413);
+      let next;
+      try {
+        const { rev, action } = JSON.parse(raw);
+        if (rev !== state.rev) return reply(state, 409);
+        next = apply(state, action);
+      } catch (e) {
+        return reply(e instanceof Error ? e.message : "输入错误", 400);
+      }
+      const bytes = new TextEncoder().encode(JSON.stringify(next));
+      if (bytes.length > 95e4) return reply("请先归档历史数据", 413);
+      let str2 = "";
+      for (const b of bytes) str2 += String.fromCharCode(b);
+      const put = await fetch(file, {
+        method: "PUT",
+        headers: auth,
+        body: JSON.stringify({
+          branch: "main",
+          sha: data?.sha,
+          message: "更新餐桌记录",
+          content: btoa(str2)
+        })
+      });
+      if (put.status === 409 || put.status === 422)
+        return reply("保存冲突，请刷新后重试", 409);
+      if (!put.ok) throw Error();
+      return reply(next);
+    } catch {
+      return reply("同步失败，请检查仓库权限和网络", 502);
     }
-    const bytes = new TextEncoder().encode(JSON.stringify(next));
-    if (bytes.length > 95e4) return reply("请先归档历史数据", 413);
-    let str2 = "";
-    for (const b of bytes) str2 += String.fromCharCode(b);
-    const put = await fetch(file, { method: "PUT", headers: auth, body: JSON.stringify({ branch: "main", sha: data?.sha, message: "更新餐桌记录", content: btoa(str2) }) });
-    if (put.status === 409 || put.status === 422) return reply("保存冲突，请刷新后重试", 409);
-    if (!put.ok) throw Error();
-    return reply(next);
-  } catch {
-    return reply("同步失败，请检查仓库权限和网络", 502);
   }
-} };
+};
 export {
   worker_default as default
 };
