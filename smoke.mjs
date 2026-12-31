@@ -72,10 +72,26 @@ try {
     await p.locator(".cart").click();
     await click("确认下单");
     await see("待接单");
+    async function checkOrderSpacing() {
+      if (start !== "外卖") return;
+      await p.setViewportSize({ width: 430, height: 932 });
+      const gaps = await p.evaluate(() => {
+        const rect = (selector) =>
+          document.querySelector(selector).getBoundingClientRect();
+        return [
+          rect("nav").top - rect(".bar").bottom,
+          rect("h1").top - rect("nav").bottom,
+        ];
+      });
+      assert.deepEqual(gaps, [0, 10]);
+      await p.setViewportSize({ width: 390, height: 844 });
+    }
+    await checkOrderSpacing();
     await click("我的");
     await click("切换角色");
     await click("我是厨师");
     await p.locator("nav button").nth(2).click();
+    await checkOrderSpacing();
     for (const step of ["接单", "开始制作", "完成订单", "历史订单"])
       await click(step);
     await see("已完成");
